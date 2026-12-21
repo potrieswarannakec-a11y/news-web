@@ -461,6 +461,11 @@ index.html
       animation: cardIn 0.35s ease forwards;
     }
 
+    .card.no-thumb {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
     @keyframes cardIn {
       to { opacity: 1; transform: translateY(0); }
     }
@@ -757,117 +762,6 @@ index.html
       kn: 'ಕನ್ನಡ', mr: 'मराठी', bn: 'বাংলা', gu: 'ગુજરાતી', pa: 'ਪੰਜਾਬੀ'
     };
 
-    // Verified high-speed Unsplash editorial photography grouped by specific headline subjects
-    const PHOTO_POOLS = {
-      oil_energy: [
-        'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80'
-      ],
-      smartphone: [
-        'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80'
-      ],
-      gaming: [
-        'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80'
-      ],
-      ai_cyber: [
-        'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80'
-      ],
-      cricket: [
-        'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?auto=format&fit=crop&w=800&q=80'
-      ],
-      sports: [
-        'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1517649763962-0c6232660138?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=800&q=80'
-      ],
-      stocks: [
-        'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80'
-      ],
-      business: [
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=800&q=80'
-      ],
-      tech: [
-        'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80'
-      ],
-      politics: [
-        'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80'
-      ],
-      local: [
-        'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?auto=format&fit=crop&w=800&q=80'
-      ],
-      space_science: [
-        'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=800&q=80'
-      ],
-      health: [
-        'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=80'
-      ],
-      cinema: [
-        'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80'
-      ],
-      world: [
-        'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=800&q=80'
-      ]
-    };
-
-    const KEYWORD_TO_POOL = [
-      [/\b(oil|crude|petrol|diesel|energy|solar|power|gas|middle east)\b/i, 'oil_energy'],
-      [/\b(phone|5g|iphone|oppo|samsung|android|pixel|xiaomi|oneplus|camera|battery|mah)\b/i, 'smartphone'],
-      [/\b(gta|game|gaming|playstation|xbox|nintendo|esports|steam)\b/i, 'gaming'],
-      [/\b(ai|artificial intelligence|openai|chatgpt|gemini|cyber|hack|microsoft|nadella|nvidia|chip)\b/i, 'ai_cyber'],
-      [/\b(cricket|cricketer|ipl|bcci|shami|kohli|rohit|dhoni|odi|test|wicket|bavuma|jansen)\b/i, 'cricket'],
-      [/\b(share|stock|nifty|sensex|market|ipo|rupee|dollar|rbi|fed|inflation|falls|surges)\b/i, 'stocks'],
-      [/\b(political|politics|election|party|rld|modi|minister|govt|parliament|vote|cm|pm)\b/i, 'politics'],
-      [/\b(space|isro|nasa|rocket|satellite|moon|mars|science|quantum)\b/i, 'space_science'],
-      [/\b(health|hospital|doctor|medical|vaccine|virus|cancer)\b/i, 'health'],
-      [/\b(movie|film|cinema|actor|bollywood|kollywood|music|trailer)\b/i, 'cinema']
-    ];
-
-    const TOPIC_TO_POOL = {
-      LOCATION: 'local',
-      TECHNOLOGY: 'tech',
-      SPORTS: 'sports',
-      BUSINESS: 'business',
-      WORLD: 'world',
-      NATION: 'politics',
-      ENTERTAINMENT: 'cinema',
-      SCIENCE: 'space_science',
-      HEALTH: 'health'
-    };
-
     const STORAGE_KEY = 'daily_pulse_user_prefs_v2';
     const BOOKMARKS_KEY = 'daily_pulse_bookmarks_v1';
     const THEME_KEY = 'daily_pulse_theme_v1';
@@ -918,49 +812,6 @@ index.html
         const u = new URL(url);
         return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
       } catch { return '#'; }
-    }
-
-    function hashString(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0);
-    }
-
-    // Picks a verified, related Unsplash photo (never repeating), then falls back to unique Picsum photos
-    function getUniqueReliableImage(article, usedImages, idx) {
-      const seed = `dp-${hashString(article.title + '|' + idx)}`;
-      const picsumFallback = `https://picsum.photos/seed/${seed}/640/400`;
-
-      if (article.image && /^https?:\/\//i.test(article.image) && !usedImages.has(article.image)) {
-        usedImages.add(article.image);
-        return { primary: article.image, fallback: picsumFallback };
-      }
-
-      let poolName = '';
-      for (const [regex, name] of KEYWORD_TO_POOL) {
-        if (regex.test(article.title)) {
-          poolName = name;
-          break;
-        }
-      }
-      if (!poolName) {
-        const topicKey = article.type === 'location' ? 'LOCATION' : article.tag;
-        poolName = TOPIC_TO_POOL[topicKey] || 'world';
-      }
-
-      const pool = PHOTO_POOLS[poolName] || PHOTO_POOLS.world;
-      for (const url of pool) {
-        if (!usedImages.has(url)) {
-          usedImages.add(url);
-          return { primary: url, fallback: picsumFallback };
-        }
-      }
-
-      // If all curated photos for this specific topic are already used on the page, use a unique Picsum photo
-      return { primary: picsumFallback, fallback: '' };
     }
 
     function toLocalDateKey(iso) {
@@ -1133,31 +984,39 @@ index.html
         return acc;
       }, {});
 
-      const usedImages = new Set();
       let isFirstSection = true;
-      let globalCounter = 0;
 
       feedContainer.innerHTML = Object.entries(grouped).map(([dateKey, items]) => {
-        const allowLead = isFirstSection && !q && items.length >= 2;
+        // Put articles with real press photos first within each day so the lead story always has a real photo
+        const ordered = [...items].sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0));
+        const allowLead = isFirstSection && !q && ordered.length >= 2 && Boolean(ordered[0].image);
         isFirstSection = false;
+
         return `
           <section class="day-section">
             <div class="day-header">
               <h2>${escapeHtml(formatDayLabel(dateKey))}</h2>
-              <span>${items.length} ${items.length === 1 ? 'article' : 'articles'}</span>
+              <span>${ordered.length} ${ordered.length === 1 ? 'article' : 'articles'}</span>
             </div>
             <div class="news-grid">
-              ${items.map((a, idx) => {
+              ${ordered.map((a, idx) => {
                 const saved = isBookmarked(a.link);
+                const hasRealImage = a.image && /^https?:\/\//i.test(a.image);
                 const isLead = allowLead && idx === 0;
-                const img = getUniqueReliableImage(a, usedImages, globalCounter++);
-                const delay = Math.min(idx * 40, 280);
+                const cardClasses = [
+                  'card',
+                  isLead ? 'lead' : '',
+                  !hasRealImage ? 'no-thumb' : ''
+                ].filter(Boolean).join(' ');
+                const delay = Math.min(idx * 35, 280);
 
                 return `
-                  <article class="card ${isLead ? 'lead' : ''}" style="animation-delay:${delay}ms;">
-                    <a class="card-thumb" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
-                      <img src="${escapeHtml(img.primary)}" alt="" loading="lazy" ${img.fallback ? `onerror="this.onerror=null;this.src='${escapeHtml(img.fallback)}'"` : ''} />
-                    </a>
+                  <article class="${cardClasses}" style="animation-delay:${delay}ms;">
+                    ${hasRealImage ? `
+                      <a class="card-thumb" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
+                        <img src="${escapeHtml(a.image)}" alt="" loading="lazy" onerror="this.parentElement.remove()" />
+                      </a>
+                    ` : ''}
                     <div style="display:flex;flex-direction:column;flex:1;">
                       <div class="card-kicker">${escapeHtml(formatTopicLabel(a.tag))}</div>
                       <a class="card-link" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">

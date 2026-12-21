@@ -99,13 +99,7 @@ index.html
       flex-wrap: wrap;
     }
 
-    .utility-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
+    .utility-left,
     .utility-right {
       display: flex;
       align-items: center;
@@ -222,15 +216,8 @@ index.html
 
     .btn svg { width: 14px; height: 14px; }
 
-    /* Spinning Refresh Animation */
-    .spinning svg {
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    .spinning svg { animation: spin 0.8s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     /* Section Navigation Bar */
     .nav-strip {
@@ -331,7 +318,6 @@ index.html
       gap: 6px;
     }
 
-    /* Animated Loading Dots */
     .loading-dots {
       display: inline-flex;
       gap: 3px;
@@ -433,7 +419,7 @@ index.html
     }
 
     /* Day Sections */
-    .day-section { margin-bottom: 36px; }
+    .day-section { margin-bottom: 38px; }
 
     .day-header {
       display: flex;
@@ -484,7 +470,7 @@ index.html
       width: 100%;
       aspect-ratio: 16 / 10;
       overflow: hidden;
-      background: var(--paper);
+      background: var(--skel-base);
       margin-bottom: 12px;
       border-radius: 3px;
     }
@@ -494,14 +480,14 @@ index.html
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
+      transition: transform 0.35s ease, opacity 0.25s ease;
     }
 
     .card:hover .card-thumb img {
       transform: scale(1.03);
     }
 
-    /* Lead Story (Spans 2 columns horizontally like a real newspaper front page) */
+    /* Lead Story */
     .card.lead {
       grid-column: span 2;
       display: grid;
@@ -622,7 +608,6 @@ index.html
       100% { background-position: -200% 0; }
     }
 
-    /* Empty / Error State */
     .empty-box {
       text-align: center;
       padding: 48px 20px;
@@ -772,61 +757,45 @@ index.html
       kn: 'ಕನ್ನಡ', mr: 'मराठी', bn: 'বাংলা', gu: 'ગુજરાતી', pa: 'ਪੰਜਾਬੀ'
     };
 
-    const CATEGORY_IMAGES = {
-      LOCATION: [
-        'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=80'
-      ],
-      TECHNOLOGY: [
-        'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80'
-      ],
-      SPORTS: [
-        'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1517649763962-0c6232660138?auto=format&fit=crop&w=900&q=80'
-      ],
-      BUSINESS: [
-        'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80'
-      ],
-      WORLD: [
-        'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80'
-      ],
-      NATION: [
-        'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80'
-      ],
-      ENTERTAINMENT: [
-        'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80'
-      ],
-      SCIENCE: [
-        'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=900&q=80'
-      ],
-      HEALTH: [
-        'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=900&q=80'
-      ],
-      DEFAULT: [
-        'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80'
-      ]
+    // Keyword-to-visual-tag matcher so every headline gets a related, unique photo
+    const KEYWORD_RULES = [
+      [/\b(cricket|ipl|bcci|kohli|rohit|dhoni|wicket|innings|test match|odi|t20)\b/i, 'cricket,stadium'],
+      [/\b(football|soccer|fifa|premier league|goal|messi|ronaldo)\b/i, 'football,stadium'],
+      [/\b(tennis|wimbledon|grand slam|badminton|olympics|medal)\b/i, 'sports,athlete'],
+      [/\b(formula 1|f1|racing|grand prix|motogp)\b/i, 'racing,car'],
+      [/\b(ai|artificial intelligence|openai|chatgpt|gemini|llm|robot|automation)\b/i, 'artificial,intelligence,technology'],
+      [/\b(iphone|apple|samsung|android|smartphone|pixel|oneplus|xiaomi)\b/i, 'smartphone,tech'],
+      [/\b(laptop|chip|semiconductor|nvidia|intel|amd|quantum|server|cloud)\b/i, 'computer,hardware'],
+      [/\b(cyber|hack|breach|malware|security|scam)\b/i, 'cybersecurity,code'],
+      [/\b(stock|nifty|sensex|share|market|ipo|rupee|dollar|inflation|rbi|fed)\b/i, 'stock,market,finance'],
+      [/\b(bank|loan|tax|budget|gst|economy|gdp|trade|export|tariff)\b/i, 'finance,business'],
+      [/\b(gold|silver|oil|crude|petrol|diesel|energy|solar|power)\b/i, 'energy,industry'],
+      [/\b(startup|funding|ceo|company|layoff|hiring|office|corporate)\b/i, 'office,business'],
+      [/\b(space|isro|nasa|rocket|satellite|moon|mars|asteroid|launch)\b/i, 'space,rocket'],
+      [/\b(rain|monsoon|cyclone|storm|flood|weather|heatwave|temperature|dam|water)\b/i, 'weather,rain,nature'],
+      [/\b(election|vote|parliament|minister|govt|government|modi|cm|pm|politics)\b/i, 'parliament,politics'],
+      [/\b(court|supreme court|judge|law|police|arrest|crime|case)\b/i, 'courthouse,justice'],
+      [/\b(hospital|doctor|health|vaccine|virus|cancer|medical|medicine|clinic)\b/i, 'hospital,medical'],
+      [/\b(movie|film|cinema|actor|actress|bollywood|kollywood|box office|trailer|music)\b/i, 'cinema,movie'],
+      [/\b(train|railway|metro|bus|highway|road|traffic|bridge|flyover)\b/i, 'train,infrastructure'],
+      [/\b(flight|airport|airline|aviation|indigo|air india)\b/i, 'airplane,airport'],
+      [/\b(car|ev|electric vehicle|tesla|tata motors|mahindra|bike|auto)\b/i, 'car,automotive'],
+      [/\b(school|college|exam|student|university|neet|jee|education)\b/i, 'university,education'],
+      [/\b(farmer|crop|agriculture|harvest|textile|factory|mill)\b/i, 'agriculture,farm'],
+      [/\b(war|army|military|missile|border|defence|defense|navy)\b/i, 'military,global'],
+      [/\b(temple|festival|pongal|diwali|culture|heritage)\b/i, 'temple,india']
+    ];
+
+    const TOPIC_TAGS = {
+      LOCATION: 'city,india,street',
+      TECHNOLOGY: 'technology,innovation',
+      SPORTS: 'sports,stadium',
+      BUSINESS: 'business,finance',
+      WORLD: 'world,cityscape',
+      NATION: 'india,architecture',
+      ENTERTAINMENT: 'cinema,stage',
+      SCIENCE: 'science,laboratory',
+      HEALTH: 'healthcare,medicine'
     };
 
     const STORAGE_KEY = 'daily_pulse_user_prefs_v2';
@@ -882,18 +851,36 @@ index.html
     }
 
     function hashString(str) {
-      let h = 0;
-      for (let i = 0; i < str.length; i++) h = str.charCodeAt(i) + ((h << 5) - h);
-      return Math.abs(h);
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) % 999999;
     }
 
-    function getArticleImage(article) {
-      if (article.image && /^https?:\/\//i.test(article.image)) return article.image;
-      const poolKey = article.type === 'location'
-        ? 'LOCATION'
-        : (CATEGORY_IMAGES[article.tag] ? article.tag : 'DEFAULT');
-      const pool = CATEGORY_IMAGES[poolKey];
-      return pool[hashString(article.title) % pool.length];
+    // Generates a unique, headline-related photo URL for every single article
+    function getRelatedUniqueImage(article, globalIndex) {
+      if (article.image && /^https?:\/\//i.test(article.image)) {
+        return article.image;
+      }
+
+      let tags = '';
+      for (const [regex, mappedTags] of KEYWORD_RULES) {
+        if (regex.test(article.title)) {
+          tags = mappedTags;
+          break;
+        }
+      }
+
+      if (!tags) {
+        const key = article.type === 'location' ? 'LOCATION' : article.tag;
+        tags = TOPIC_TAGS[key] || 'news,city';
+      }
+
+      // Unique lock per article guarantees every single card gets a different photo
+      const lock = hashString(`${article.title}|${article.publisher}|${globalIndex}`);
+      return `https://loremflickr.com/640/400/${tags}?lock=${lock}`;
     }
 
     function toLocalDateKey(iso) {
@@ -1067,6 +1054,8 @@ index.html
       }, {});
 
       let isFirstSection = true;
+      let globalCounter = 0;
+
       feedContainer.innerHTML = Object.entries(grouped).map(([dateKey, items]) => {
         const allowLead = isFirstSection && !q && items.length >= 2;
         isFirstSection = false;
@@ -1079,13 +1068,14 @@ index.html
             <div class="news-grid">
               ${items.map((a, idx) => {
                 const saved = isBookmarked(a.link);
-                const leadClass = (allowLead && idx === 0) ? 'lead' : '';
-                const imgUrl = getArticleImage(a);
-                const delay = Math.min(idx * 45, 320);
+                const isLead = allowLead && idx === 0;
+                const imgUrl = getRelatedUniqueImage(a, globalCounter++);
+                const delay = Math.min(idx * 40, 280);
+
                 return `
-                  <article class="card ${leadClass}" style="animation-delay:${delay}ms;">
+                  <article class="card ${isLead ? 'lead' : ''}" style="animation-delay:${delay}ms;">
                     <a class="card-thumb" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
-                      <img src="${escapeHtml(imgUrl)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                      <img src="${escapeHtml(imgUrl)}" alt="" loading="lazy" onerror="this.parentElement.remove()" />
                     </a>
                     <div style="display:flex;flex-direction:column;flex:1;">
                       <div class="card-kicker">${escapeHtml(formatTopicLabel(a.tag))}</div>

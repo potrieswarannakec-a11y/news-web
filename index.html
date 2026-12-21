@@ -1,48 +1,48 @@
+index.html
+100%
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Pulse — Your Personal Edition</title>
+  <title>Daily Pulse — Visual & Regional News</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8f7f4;
+      --bg: #f6f5f2;
       --surface: #ffffff;
-      --surface-subtle: #f2f0eb;
+      --surface-subtle: #eeece7;
       --text: #141413;
       --text-secondary: #57534e;
       --muted: #78716c;
-      --border: #e7e5e0;
-      --border-strong: #d6d3cb;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
+      --border: #e5e3dc;
+      --border-strong: #d4d0c7;
+      --accent: #2563eb;
       --accent-soft: #eff6ff;
-      --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04);
-      --shadow-md: 0 8px 24px rgba(20, 20, 19, 0.07);
-      --glass: rgba(248, 247, 244, 0.86);
-      --skeleton: #eceae4;
-      --skeleton-shine: #f6f5f1;
+      --shadow-sm: 0 2px 6px rgba(20, 20, 19, 0.05);
+      --shadow-md: 0 12px 30px rgba(20, 20, 19, 0.09);
+      --glass: rgba(246, 245, 242, 0.88);
+      --skeleton: #e9e7e0;
+      --skeleton-shine: #f5f4f0;
     }
 
     [data-theme="dark"] {
-      --bg: #111110;
-      --surface: #1a1a18;
+      --bg: #0f0f0e;
+      --surface: #191917;
       --surface-subtle: #242421;
       --text: #f5f5f4;
       --text-secondary: #a8a29e;
       --muted: #78716c;
-      --border: #2a2a27;
-      --border-strong: #3c3c37;
+      --border: #292926;
+      --border-strong: #3d3d38;
       --accent: #60a5fa;
-      --accent-hover: #93c5fd;
       --accent-soft: rgba(96, 165, 250, 0.14);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
-      --glass: rgba(17, 17, 16, 0.85);
-      --skeleton: #232320;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.5);
+      --glass: rgba(15, 15, 14, 0.86);
+      --skeleton: #22221f;
       --skeleton-shine: #2e2e2a;
     }
 
@@ -61,42 +61,43 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      max-width: 1160px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--text);
-      color: var(--bg);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      color: #ffffff;
       display: grid;
       place-items: center;
       font-family: "Newsreader", Georgia, serif;
       font-weight: 700;
       font-size: 1.25rem;
       letter-spacing: -0.04em;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
       flex-shrink: 0;
     }
 
@@ -105,14 +106,14 @@
       font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
     .brand-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
+      gap: 7px;
+      font-size: 0.77rem;
       color: var(--text-secondary);
       margin-top: 2px;
     }
@@ -122,7 +123,7 @@
       height: 7px;
       border-radius: 50%;
       background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
       display: inline-block;
     }
 
@@ -131,6 +132,26 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    /* Quick Language Switcher */
+    .lang-select {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .lang-select:focus,
+    .lang-select:hover {
+      border-color: var(--accent);
     }
 
     .search-box {
@@ -149,19 +170,19 @@
     }
 
     .search-box input {
-      width: 210px;
+      width: 185px;
       padding: 8px 12px 8px 34px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       outline: none;
       transition: width 0.2s ease, border-color 0.15s ease;
     }
 
     .search-box input:focus {
-      width: 250px;
+      width: 230px;
       border-color: var(--accent);
     }
 
@@ -174,7 +195,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -219,12 +240,11 @@
 
     /* Main Container */
     main {
-      max-width: 1160px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 24px 20px 80px;
     }
 
-    /* Editorial Top Bar */
     .edition-bar {
       display: flex;
       align-items: baseline;
@@ -238,7 +258,7 @@
 
     .edition-date {
       font-family: "Newsreader", Georgia, serif;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 600;
       color: var(--text);
     }
@@ -252,7 +272,7 @@
     .prefs-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 22px;
       margin-bottom: 24px;
       box-shadow: var(--shadow-md);
@@ -276,20 +296,20 @@
 
     .prefs-header h2 {
       font-family: "Newsreader", Georgia, serif;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 600;
     }
 
     .prefs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
 
     .field label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -305,7 +325,7 @@
       border-radius: 10px;
       background: var(--bg);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-family: inherit;
       outline: none;
     }
@@ -335,8 +355,6 @@
       transition: all 0.15s ease;
     }
 
-    .chip:hover { border-color: var(--border-strong); }
-
     .chip.active {
       background: var(--text);
       color: var(--bg);
@@ -354,7 +372,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .filter-bar {
@@ -369,7 +387,7 @@
 
     .pill {
       white-space: nowrap;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -392,19 +410,19 @@
     }
 
     /* Day Headings */
-    .day-section { margin-bottom: 34px; }
+    .day-section { margin-bottom: 38px; }
 
     .day-heading {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
 
     .day-heading h3 {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -412,57 +430,131 @@
     }
 
     .day-count {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--muted);
       font-weight: 500;
     }
 
-    /* News Grid & Editorial Cards */
+    /* Visual Magazine Grid */
     .news-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 20px;
     }
 
     .card {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow-md);
       border-color: var(--border-strong);
     }
 
-    /* Lead / Hero Story Card (First item of Today) */
+    /* Card Cover Image */
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e293b, #334155);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.05);
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .card-body {
+      padding: 16px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+
+    /* Full-Bleed Hero Featured Card */
     .card.featured {
       grid-column: span 2;
-      padding: 24px;
-      background: linear-gradient(145deg, var(--surface) 0%, var(--surface-subtle) 100%);
+      min-height: 360px;
+      border: none;
+    }
+
+    .card.featured .card-media {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    .card.featured .card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 12, 0.92) 0%,
+        rgba(10, 10, 12, 0.52) 48%,
+        rgba(10, 10, 12, 0.12) 100%
+      );
+    }
+
+    .card.featured .card-body {
+      position: relative;
+      z-index: 2;
+      justify-content: flex-end;
+      padding: 26px;
+      color: #ffffff;
+    }
+
+    .card.featured .pub-name,
+    .card.featured .card-footer,
+    .card.featured .save-btn {
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .card.featured .card-title {
       font-family: "Newsreader", Georgia, serif;
-      font-size: 1.5rem;
-      line-height: 1.28;
+      font-size: 1.7rem;
+      line-height: 1.24;
       font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .card.featured .card-link:hover .card-title {
+      color: #93c5fd;
+    }
+
+    .card.featured .card-footer {
+      border-top-color: rgba(255, 255, 255, 0.2);
     }
 
     .publisher-wrap {
@@ -470,22 +562,22 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      margin-bottom: 6px;
     }
 
     .pub-avatar {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 6px;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      letter-spacing: -0.02em;
     }
 
     .pub-name {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -522,12 +614,6 @@
       color: var(--muted);
     }
 
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .save-btn {
       background: transparent;
       border: none;
@@ -541,73 +627,54 @@
     }
 
     .save-btn:hover {
-      background: var(--surface-subtle);
+      background: rgba(120, 113, 108, 0.16);
       color: var(--text);
     }
 
-    .save-btn.saved {
-      color: #d97706;
-    }
-
-    .save-btn svg {
-      width: 16px;
-      height: 16px;
-    }
+    .save-btn.saved { color: #f59e0b; }
+    .save-btn svg { width: 16px; height: 16px; }
 
     /* Category Badges */
     .badge {
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
-    .badge-local { background: #dcfce7; color: #166534; }
-    .badge-tech { background: #dbeafe; color: #1e40af; }
-    .badge-sports { background: #f3e8ff; color: #6b21a8; }
-    .badge-business { background: #fef3c7; color: #92400e; }
-    .badge-world { background: #e0f2fe; color: #075985; }
-    .badge-nation { background: #ffedd5; color: #9a3412; }
-    .badge-health { background: #ffe4e6; color: #9f1239; }
-    .badge-science { background: #ccfbf1; color: #115e59; }
-    .badge-entertainment { background: #fce7f3; color: #9d174d; }
-    .badge-keyword { background: var(--surface-subtle); color: var(--text-secondary); }
-
-    [data-theme="dark"] .badge-local { background: rgba(34, 197, 94, 0.16); color: #86efac; }
-    [data-theme="dark"] .badge-tech { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
-    [data-theme="dark"] .badge-sports { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
-    [data-theme="dark"] .badge-business { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-    [data-theme="dark"] .badge-world { background: rgba(14, 165, 233, 0.18); color: #7dd3fc; }
-    [data-theme="dark"] .badge-nation { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
-    [data-theme="dark"] .badge-health { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
-    [data-theme="dark"] .badge-science { background: rgba(20, 184, 166, 0.18); color: #5eead4; }
-    [data-theme="dark"] .badge-entertainment { background: rgba(236, 72, 153, 0.18); color: #f9a8d4; }
+    .badge-local { background: rgba(22, 163, 74, 0.92); color: #ffffff; }
+    .badge-tech { background: rgba(37, 99, 235, 0.92); color: #ffffff; }
+    .badge-sports { background: rgba(147, 51, 234, 0.92); color: #ffffff; }
+    .badge-business { background: rgba(217, 119, 6, 0.92); color: #ffffff; }
+    .badge-world { background: rgba(2, 132, 199, 0.92); color: #ffffff; }
+    .badge-nation { background: rgba(234, 88, 12, 0.92); color: #ffffff; }
+    .badge-health { background: rgba(225, 29, 72, 0.92); color: #ffffff; }
+    .badge-science { background: rgba(13, 148, 136, 0.92); color: #ffffff; }
+    .badge-entertainment { background: rgba(219, 39, 119, 0.92); color: #ffffff; }
+    .badge-keyword { background: rgba(30, 41, 59, 0.9); color: #ffffff; }
 
     /* Skeleton Loader */
     .skeleton-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 20px;
     }
 
     .skeleton-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      height: 156px;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 310px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
 
-    .skeleton-card.wide { grid-column: span 2; }
+    .skeleton-card.wide { grid-column: span 2; height: 360px; }
 
-    .skel-line {
-      border-radius: 6px;
+    .skel-block {
       background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton-shine) 50%, var(--skeleton) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite;
@@ -630,7 +697,7 @@
 
     .status-box h3 {
       font-family: "Newsreader", Georgia, serif;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       color: var(--text);
       margin-bottom: 6px;
     }
@@ -648,7 +715,8 @@
 
     @media (max-width: 640px) {
       .news-grid, .skeleton-grid { grid-template-columns: 1fr; }
-      .card.featured, .skeleton-card.wide { grid-column: span 1; }
+      .card.featured, .skeleton-card.wide { grid-column: span 1; min-height: 300px; }
+      .card.featured .card-title { font-size: 1.35rem; }
       .search-box { order: 3; width: 100%; }
       .search-box input, .search-box input:focus { width: 100%; }
       .header-inner { padding: 12px 16px; }
@@ -671,6 +739,19 @@
       </div>
 
       <div class="header-actions">
+        <select id="quickLangSelect" class="lang-select" aria-label="Select Language" title="Switch Regional Language">
+          <option value="en">English</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        </select>
+
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="searchInput" type="search" placeholder="Filter headlines..." autocomplete="off" />
@@ -711,16 +792,31 @@
       <div class="prefs-grid">
         <div class="field">
           <label for="cityInput">City / Local Region</label>
-          <input id="cityInput" type="text" placeholder="e.g. Salem, Chennai, London" />
+          <input id="cityInput" type="text" placeholder="e.g. Salem, Chennai, Madurai" />
+        </div>
+        <div class="field">
+          <label for="langSelect">Regional Language</label>
+          <select id="langSelect">
+            <option value="en">English</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          </select>
         </div>
         <div class="field">
           <label for="countrySelect">Country Edition</label>
           <select id="countrySelect">
-            <option value="IN">India (English)</option>
-            <option value="US">United States (English)</option>
-            <option value="GB">United Kingdom (English)</option>
-            <option value="CA">Canada (English)</option>
-            <option value="AU">Australia (English)</option>
+            <option value="IN">India</option>
+            <option value="US">United States</option>
+            <option value="GB">United Kingdom</option>
+            <option value="CA">Canada</option>
+            <option value="AU">Australia</option>
           </select>
         </div>
         <div class="field">
@@ -749,13 +845,77 @@
 
   <script>
     const ALL_TOPICS = ['WORLD', 'NATION', 'BUSINESS', 'TECHNOLOGY', 'ENTERTAINMENT', 'SPORTS', 'SCIENCE', 'HEALTH'];
-    const STORAGE_KEY = 'daily_pulse_user_prefs_v1';
+    const LANG_NAMES = {
+      en: 'English', ta: 'தமிழ்', hi: 'हिन्दी', te: 'తెలుగు', ml: 'മലയാളം',
+      kn: 'ಕನ್ನಡ', mr: 'मराठी', bn: 'বাংলা', gu: 'ગુજરાતી', pa: 'ਪੰਜਾਬੀ'
+    };
+
+    // High-resolution editorial photography pools by category (used when RSS omits cover images)
+    const CATEGORY_IMAGES = {
+      LOCATION: [
+        'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=80'
+      ],
+      TECHNOLOGY: [
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80'
+      ],
+      SPORTS: [
+        'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1517649763962-0c6232660138?auto=format&fit=crop&w=900&q=80'
+      ],
+      BUSINESS: [
+        'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80'
+      ],
+      WORLD: [
+        'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80'
+      ],
+      NATION: [
+        'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80'
+      ],
+      ENTERTAINMENT: [
+        'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80'
+      ],
+      SCIENCE: [
+        'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=900&q=80'
+      ],
+      HEALTH: [
+        'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=900&q=80'
+      ],
+      DEFAULT: [
+        'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80'
+      ]
+    };
+
+    const STORAGE_KEY = 'daily_pulse_user_prefs_v2';
     const BOOKMARKS_KEY = 'daily_pulse_bookmarks_v1';
     const THEME_KEY = 'daily_pulse_theme_v1';
 
     let prefs = loadJSON(STORAGE_KEY, {
       city: 'Salem',
       country: 'IN',
+      lang: 'en',
       topics: ['TECHNOLOGY', 'SPORTS', 'BUSINESS'],
       keywords: ''
     });
@@ -769,6 +929,8 @@
 
     const prefsPanel = document.getElementById('prefsPanel');
     const cityInput = document.getElementById('cityInput');
+    const langSelect = document.getElementById('langSelect');
+    const quickLangSelect = document.getElementById('quickLangSelect');
     const countrySelect = document.getElementById('countrySelect');
     const keywordsInput = document.getElementById('keywordsInput');
     const topicChips = document.getElementById('topicChips');
@@ -797,7 +959,21 @@
       }
     }
 
-    // Recompute YYYY-MM-DD in the reader's local timezone
+    function hashString(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = str.charCodeAt(i) + ((h << 5) - h);
+      return Math.abs(h);
+    }
+
+    function getArticleImage(article) {
+      if (article.image && /^https?:\/\//i.test(article.image)) return article.image;
+      const poolKey = article.type === 'location'
+        ? 'LOCATION'
+        : (CATEGORY_IMAGES[article.tag] ? article.tag : 'DEFAULT');
+      const pool = CATEGORY_IMAGES[poolKey];
+      return pool[hashString(article.title) % pool.length];
+    }
+
     function toLocalDateKey(iso) {
       const d = new Date(iso);
       if (isNaN(d)) return new Date().toISOString().split('T')[0];
@@ -850,7 +1026,6 @@
       return map[article.tag] || 'badge-keyword';
     }
 
-    // Deterministic publisher monogram + soft tint
     const AVATAR_PALETTE = [
       ['#dbeafe', '#1e40af'], ['#dcfce7', '#166534'], ['#fef3c7', '#92400e'],
       ['#f3e8ff', '#6b21a8'], ['#ffe4e6', '#9f1239'], ['#e0f2fe', '#075985'],
@@ -863,9 +1038,7 @@
       const initials = words.length > 1
         ? (words[0][0] + words[1][0]).toUpperCase()
         : clean.slice(0, 2).toUpperCase();
-      let hash = 0;
-      for (let i = 0; i < clean.length; i++) hash = clean.charCodeAt(i) + ((hash << 5) - hash);
-      const [bg, fg] = AVATAR_PALETTE[Math.abs(hash) % AVATAR_PALETTE.length];
+      const [bg, fg] = AVATAR_PALETTE[hashString(clean) % AVATAR_PALETTE.length];
       return `<span class="pub-avatar" style="background:${bg};color:${fg}">${escapeHtml(initials)}</span>`;
     }
 
@@ -898,6 +1071,8 @@
 
     function renderPrefsForm() {
       cityInput.value = prefs.city;
+      langSelect.value = prefs.lang || 'en';
+      quickLangSelect.value = prefs.lang || 'en';
       countrySelect.value = prefs.country;
       keywordsInput.value = prefs.keywords;
 
@@ -911,26 +1086,24 @@
         chip.onclick = () => chip.classList.toggle('active');
       });
 
-      const loc = prefs.city ? `${prefs.city}, ${prefs.country}` : prefs.country;
+      const loc = prefs.city ? `${prefs.city}` : prefs.country;
+      const langLabel = LANG_NAMES[prefs.lang || 'en'] || 'English';
       document.getElementById('profileSummary').textContent =
-        `${loc} · ${prefs.topics.length} topic${prefs.topics.length === 1 ? '' : 's'}`;
+        `${loc} · ${langLabel} · ${prefs.topics.length} topics`;
     }
 
     function renderSkeletons() {
       feedContainer.innerHTML = `
         <div class="skeleton-grid">
-          <div class="skeleton-card wide">
-            <div class="skel-line" style="width:35%;height:16px;"></div>
-            <div class="skel-line" style="width:92%;height:24px;"></div>
-            <div class="skel-line" style="width:70%;height:24px;"></div>
-            <div class="skel-line" style="width:45%;height:12px;"></div>
-          </div>
+          <div class="skeleton-card wide"><div class="skel-block" style="height:100%;"></div></div>
           ${Array(4).fill('').map(() => `
             <div class="skeleton-card">
-              <div class="skel-line" style="width:55%;height:14px;"></div>
-              <div class="skel-line" style="width:95%;height:18px;"></div>
-              <div class="skel-line" style="width:80%;height:18px;"></div>
-              <div class="skel-line" style="width:40%;height:12px;"></div>
+              <div class="skel-block" style="height:165px;"></div>
+              <div style="padding:16px;display:grid;gap:10px;">
+                <div class="skel-block" style="height:14px;width:45%;border-radius:6px;"></div>
+                <div class="skel-block" style="height:18px;width:95%;border-radius:6px;"></div>
+                <div class="skel-block" style="height:18px;width:75%;border-radius:6px;"></div>
+              </div>
             </div>
           `).join('')}
         </div>
@@ -1004,23 +1177,25 @@
               ${items.map((a, idx) => {
                 const saved = isBookmarked(a.link);
                 const featuredClass = (allowFeatured && idx === 0) ? 'featured' : '';
+                const imgUrl = getArticleImage(a);
                 return `
                   <article class="card ${featuredClass}">
-                    <div>
-                      <div class="card-top">
+                    <a class="card-media" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
+                      <span class="badge media-badge ${badgeClass(a)}">${escapeHtml(formatTopicLabel(a.tag))}</span>
+                      <img src="${escapeHtml(imgUrl)}" alt="" loading="lazy" onerror="this.style.display='none'" />
+                    </a>
+                    <div class="card-body">
+                      <div>
                         <div class="publisher-wrap">
                           ${publisherAvatar(a.publisher)}
                           <span class="pub-name">${escapeHtml(a.publisher)}</span>
                         </div>
-                        <span class="badge ${badgeClass(a)}">${escapeHtml(formatTopicLabel(a.tag))}</span>
+                        <a class="card-link" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
+                          <h2 class="card-title">${escapeHtml(a.title)}</h2>
+                        </a>
                       </div>
-                      <a class="card-link" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer" style="margin-top:12px;">
-                        <h2 class="card-title">${escapeHtml(a.title)}</h2>
-                      </a>
-                    </div>
-                    <div class="card-footer">
-                      <span>${escapeHtml(timeAgo(a.publishedAt))}</span>
-                      <div class="card-actions">
+                      <div class="card-footer">
+                        <span>${escapeHtml(timeAgo(a.publishedAt))}</span>
                         <button class="save-btn ${saved ? 'saved' : ''}" data-save-link="${escapeHtml(a.link)}" title="${saved ? 'Remove bookmark' : 'Save for later'}" aria-label="Bookmark">
                           <svg viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
                         </button>
@@ -1050,6 +1225,7 @@
       const params = new URLSearchParams({
         city: prefs.city,
         country: prefs.country,
+        lang: prefs.lang || 'en',
         topics: prefs.topics.join(','),
         keywords: prefs.keywords
       });
@@ -1092,6 +1268,15 @@
     document.getElementById('closePrefsBtn').onclick = () => prefsPanel.classList.remove('open');
     document.getElementById('refreshBtn').onclick = () => { showSavedOnly = false; updateSavedCount(); loadNews(); };
 
+    quickLangSelect.onchange = () => {
+      prefs.lang = quickLangSelect.value;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+      showSavedOnly = false;
+      updateSavedCount();
+      renderPrefsForm();
+      loadNews();
+    };
+
     document.getElementById('themeBtn').onclick = () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
@@ -1115,6 +1300,7 @@
       const selectedTopics = [...topicChips.querySelectorAll('.chip.active')].map(c => c.dataset.topic);
       prefs = {
         city: cityInput.value.trim(),
+        lang: langSelect.value,
         country: countrySelect.value,
         topics: selectedTopics,
         keywords: keywordsInput.value.trim()
@@ -1136,3 +1322,4 @@
   </script>
 </body>
 </html>
+Displaying index.html.

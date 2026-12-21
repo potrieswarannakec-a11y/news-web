@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Pulse — Personalized News</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --local-bg: #ecfdf5;
+      --local-text: #047857;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.8rem; color: var(--muted); }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main { max-width: 960px; margin: 20px auto; padding: 0 20px 60px; }
+
+    /* Preferences Panel */
+    .prefs-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .prefs-panel.open { display: block; }
+    .prefs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Filter Bars */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Day Sections & News Cards */
+    .day-heading {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 24px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .news-list { display: grid; gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.local { background: var(--local-bg); color: var(--local-text); }
+    .card h2 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+    .status { text-align: center; padding: 40px 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Daily Pulse</h1>
+        <p id="profileSummary">Loading your feed...</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" id="refreshBtn">Refresh</button>
+        <button class="btn btn-primary" id="togglePrefsBtn">Location & Topics</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="prefs-panel" id="prefsPanel">
+      <div class="prefs-grid">
+        <div>
+          <label for="cityInput">Your City / Region</label>
+          <input id="cityInput" type="text" placeholder="e.g. Salem, Chennai, London" />
+        </div>
+        <div>
+          <label for="countrySelect">Country Edition</label>
+          <select id="countrySelect">
+            <option value="IN">India (EN)</option>
+            <option value="US">United States (EN)</option>
+            <option value="GB">United Kingdom (EN)</option>
+            <option value="CA">Canada (EN)</option>
+            <option value="AU">Australia (EN)</option>
+          </select>
+        </div>
+        <div>
+          <label for="keywordsInput">Custom Keywords (comma separated)</label>
+          <input id="keywordsInput" type="text" placeholder="e.g. AI, Cricket, Startups" />
+        </div>
+      </div>
+
+      <label>Preferred Topics</label>
+      <div class="topic-chips" id="topicChips"></div>
+
+      <button class="btn btn-primary" id="savePrefsBtn">Save & Load My News</button>
+    </section>
+
+    <div class="filter-bar" id="dayFilters"></div>
+    <div class="filter-bar" id="tagFilters"></div>
+
+    <div id="feedContainer">
+      <div class="status">Fetching today's headlines...</div>
+    </div>
+  </main>
+
+  <script>
+    const ALL_TOPICS = ['WORLD', 'NATION', 'BUSINESS', 'TECHNOLOGY', 'ENTERTAINMENT', 'SPORTS', 'SCIENCE', 'HEALTH'];
+    const STORAGE_KEY = 'daily_pulse_user_prefs_v1';
+
+    let prefs = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      city: 'Salem',
+      country: 'IN',
+      topics: ['TECHNOLOGY', 'SPORTS', 'BUSINESS'],
+      keywords: ''
+    };
+
+    let allArticles = [];
+    let activeDay = 'ALL';
+    let activeTag = 'ALL';
+
+    const prefsPanel = document.getElementById('prefsPanel');
+    const cityInput = document.getElementById('cityInput');
+    const countrySelect = document.getElementById('countrySelect');
+    const keywordsInput = document.getElementById('keywordsInput');
+    const topicChips = document.getElementById('topicChips');
+    const feedContainer = document.getElementById('feedContainer');
+
+    function renderPrefsForm() {
+      cityInput.value = prefs.city;
+      countrySelect.value = prefs.country;
+      keywordsInput.value = prefs.keywords;
+      topicChips.innerHTML = ALL_TOPICS.map(t => `
+        <span class="chip ${prefs.topics.includes(t) ? 'active' : ''}" data-topic="${t}">${t}</span>
+      `).join('');
+
+      topicChips.querySelectorAll('.chip').forEach(chip => {
+        chip.onclick = () => chip.classList.toggle('active');
+      });
+
+      document.getElementById('profileSummary').textContent =
+        `${prefs.city || prefs.country} • ${prefs.topics.length} topics selected`;
+    }
+
+    function formatDayLabel(dateKey) {
+      const today = new Date().toISOString().split('T')[0];
+      const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+      if (dateKey === today) return `Today (${dateKey})`;
+      if (dateKey === yesterday) return `Yesterday (${dateKey})`;
+      return new Date(dateKey + 'T00:00:00').toLocaleDateString(undefined, {
+        weekday: 'short', month: 'short', day: 'numeric'
+      });
+    }
+
+    function timeAgo(iso) {
+      const mins = Math.floor((Date.now() - new Date(iso)) / 60000);
+      if (mins < 60) return `${Math.max(1, mins)}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      return `${Math.floor(hrs / 24)}d ago`;
+    }
+
+    function renderFilters() {
+      const days = ['ALL', ...new Set(allArticles.map(a => a.dateKey))];
+      document.getElementById('dayFilters').innerHTML = days.map(d => `
+        <button class="pill ${activeDay === d ? 'active' : ''}" data-day="${d}">
+          ${d === 'ALL' ? 'All Days' : formatDayLabel(d)}
+        </button>
+      `).join('');
+
+      const tags = ['ALL', ...new Set(allArticles.map(a => a.tag))];
+      document.getElementById('tagFilters').innerHTML = tags.map(t => `
+        <button class="pill ${activeTag === t ? 'active' : ''}" data-tag="${t}">
+          ${t === 'ALL' ? 'All Topics' : t}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-day]').forEach(btn => {
+        btn.onclick = () => { activeDay = btn.dataset.day; renderFilters(); renderFeed(); };
+      });
+      document.querySelectorAll('[data-tag]').forEach(btn => {
+        btn.onclick = () => { activeTag = btn.dataset.tag; renderFilters(); renderFeed(); };
+      });
+    }
+
+    function renderFeed() {
+      const filtered = allArticles.filter(a =>
+        (activeDay === 'ALL' || a.dateKey === activeDay) &&
+        (activeTag === 'ALL' || a.tag === activeTag)
+      );
+
+      if (filtered.length === 0) {
+        feedContainer.innerHTML = `<div class="status">No articles found for this filter.</div>`;
+        return;
+      }
+
+      // Group articles day by day
+      const grouped = filtered.reduce((acc, article) => {
+        (acc[article.dateKey] = acc[article.dateKey] || []).push(article);
+        return acc;
+      }, {});
+
+      feedContainer.innerHTML = Object.entries(grouped).map(([dateKey, items]) => `
+        <h3 class="day-heading">${formatDayLabel(dateKey)} • ${items.length} stories</h3>
+        <div class="news-list">
+          ${items.map(a => `
+            <a class="card" href="${a.link}" target="_blank" rel="noopener noreferrer">
+              <div class="card-meta">
+                <span class="badge ${a.type === 'location' ? 'local' : ''}">${a.tag}</span>
+                <span>${a.publisher}</span>
+                <span>•</span>
+                <span>${timeAgo(a.publishedAt)}</span>
+              </div>
+              <h2>${a.title}</h2>
+            </a>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    async function loadNews() {
+      feedContainer.innerHTML = `<div class="status">Fetching personalized daily news...</div>`;
+      const params = new URLSearchParams({
+        city: prefs.city,
+        country: prefs.country,
+        topics: prefs.topics.join(','),
+        keywords: prefs.keywords
+      });
+
+      try {
+        const res = await fetch(`/api/news?${params}`);
+        if (!res.ok) throw new Error('API request failed');
+        const data = await res.json();
+        allArticles = data.articles || [];
+        activeDay = 'ALL';
+        activeTag = 'ALL';
+        renderFilters();
+        renderFeed();
+      } catch (err) {
+        feedContainer.innerHTML = `<div class="status">Could not load news. Make sure this is deployed with the /api/news serverless function.</div>`;
+      }
+    }
+
+    document.getElementById('togglePrefsBtn').onclick = () => prefsPanel.classList.toggle('open');
+    document.getElementById('refreshBtn').onclick = loadNews;
+
+    document.getElementById('savePrefsBtn').onclick = () => {
+      const selectedTopics = [...topicChips.querySelectorAll('.chip.active')].map(c => c.dataset.topic);
+      prefs = {
+        city: cityInput.value.trim(),
+        country: countrySelect.value,
+        topics: selectedTopics,
+        keywords: keywordsInput.value.trim()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+      prefsPanel.classList.remove('open');
+      renderPrefsForm();
+      loadNews();
+    };
+
+    renderPrefsForm();
+    loadNews();
+  </script>
+</body>
+</html>
